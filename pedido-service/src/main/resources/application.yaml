@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: pedido-service
+
+  mongodb:
+    uri: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@localhost:27017/rushorder?authSource=admin
+
+  data:
+    mongodb:
+      auto-index-creation: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
